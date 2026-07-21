@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OASIS TRAVELS & TOURS 2026 Promo Signup</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      min-height: 100vh;
+      padding: 20px;
+      margin: 0;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #1e3c72;
+      text-align: center;
+      font-size: 1.5em;
+      margin-bottom: 5px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #333;
+    }
+    .hint {
+      font-size: 0.85em;
+      color: #888;
+      font-weight: normal;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2a5298;
+      box-shadow: 0 0 5px rgba(42,82,152,0.3);
+    }
+    .row {
+      display: flex;
+      gap: 15px;
+    }
+    .row > div { flex: 1; }
+    .guest-inputs {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .guest-inputs input {
+      width: 100px;
+      text-align: center;
+    }
+    .guest-inputs span {
+      font-size: 0.9em;
+      color: #555;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(30,60,114,0.4);
+    }
+    .required { color: red; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>🌴 OASIS TRAVELS & TOURS</h1>
+    <p class="subtitle">2026 Promo Signup</p>
+    
+    <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="booking">
+      <p style="display:none;">
+        <label>Don't fill this out: <input name="bot-field"></label>
+      </p>
+
+      <label>Reward Circle No. <span class="hint">*If applicable</span></label>
+      <input type="text" name="reward_circle_no" placeholder="Enter if applicable">
+
+      <label>Guest Name <span class="required">*</span></label>
+      <input type="text" name="guest_name" required placeholder="Full name as per ID">
+
+      <label>Contact No. <span class="required">*</span></label>
+      <input type="tel" name="contact_no" required placeholder="+63 9XX XXX XXXX">
+
+      <div class="row">
+        <div>
+          <label>Check-in Date <span class="required">*</span></label>
+          <input type="date" name="checkin_date" required>
+        </div>
+        <div>
+          <label>Check-out Date <span class="required">*</span></label>
+          <input type="date" name="checkout_date" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>No. of Nights <span class="required">*</span></label>
+          <input type="number" name="nights" min="1" required placeholder="1">
+        </div>
+        <div>
+          <label>No. of Rooms <span class="required">*</span></label>
+          <input type="number" name="rooms" min="1" required placeholder="1">
+        </div>
+      </div>
+
+      <label>No. of Guests / Per Room <span class="required">*</span></label>
+      <div class="guest-inputs">
+        <input type="number" name="adults" min="1" required placeholder="0">
+        <span>Adults</span>
+        <input type="number" name="children" min="0" value="0" placeholder="0">
+        <span>Children</span>
+      </div>
+
+      <label>Children's Ages <span class="hint">*Please indicate the age of each child</span></label>
+      <input type="text" name="children_ages" placeholder="e.g., 5, 8, 12">
+
+      <label>Bed Preference</label>
+      <select name="bed_preference">
+        <option value="">-- Select --</option>
+        <option value="King">King Bed</option>
+        <option value="Queen">Queen Bed</option>
+        <option value="Twin">Twin Beds</option>
+        <option value="No Preference">No Preference</option>
+      </select>
+
+      <label>Smoking Preference</label>
+      <select name="smoking_preference">
+        <option value="Non-Smoking">Non-Smoking</option>
+        <option value="Smoking">Smoking</option>
+      </select>
+
+      <label>Remarks</label>
+      <textarea name="remarks" rows="4" placeholder="Special requests, dietary needs, celebrations, etc."></textarea>
+
+      <button type="submit">Submit Booking Request</button>
+    </form>
+  </div>
+</body>
+</html>
